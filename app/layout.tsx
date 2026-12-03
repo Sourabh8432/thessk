@@ -17,6 +17,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   ...staticPageMetadata("/"),
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "nU4-_il7DxllQMI235BAfn0FP7uvA8Wau0SVuqP14gQ",
+  },
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
