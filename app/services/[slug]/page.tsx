@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { servicesContent } from "@/src/constants/content";
 import { notFound } from "next/navigation";
-import ServiceDetailClient from "@/src/components/ServiceDetailClient";
+import ServiceDetail from "@/src/components/ServiceDetail";
 import StructuredData from "@/src/components/StructuredData";
 import { pageMetadata, siteUrl } from "@/src/lib/seo";
 
@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: ServiceParams) {
           },
         ],
       }} />
-      <ServiceDetailClient service={service} />
+      <ServiceDetail service={service} />
     </>
   );
 }

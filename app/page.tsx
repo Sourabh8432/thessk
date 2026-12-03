@@ -1,92 +1,81 @@
-"use client";
-
-import { m } from "framer-motion";
-import { stats, servicesContent } from "@/src/constants/content";
 import Link from "next/link";
-import SmoothScroll from "@/src/components/SmoothScroll";
-import DecorativeBackground from "@/src/components/DecorativeBackground";
-
-// Import components directly for better SSR and to avoid hydration/blank screen issues on Desktop
-import ArchitecturalPanel from "@/src/components/ArchitecturalPanel";
-import WhyChooseUs from "@/src/components/WhyChooseUs";
 import Works from "@/src/components/Works";
-import Process from "@/src/components/Process";
+import { servicesContent } from "@/src/constants/content";
+
+const workSteps = [
+  { title: "Scope the project", text: "Tell us who you serve, what you need and when you want to launch. We agree on the deliverables before starting." },
+  { title: "Design and build", text: "Review the direction early, then test the site or app on the devices your customers use." },
+  { title: "Launch and measure", text: "Check the key journeys, publish the project and agree on the metrics that matter after launch." },
+];
 
 export default function Home() {
   return (
-    <SmoothScroll>
-      <div className="w-full bg-[#f0f0f0] overflow-x-hidden">
-        {/* ── 3D FIXED BACKGROUND ── */}
-        <div className="fixed inset-0 z-0 pointer-events-none">
-          <DecorativeBackground />
-        </div>
-
-        {/* ── MAIN CONTENT ── */}
-        <div className="relative z-10 w-full">
-          {/* HERO */}
-          <section className="w-full min-h-screen flex flex-col items-center justify-center px-6 text-center pt-24 md:pt-32">
-            <p className="text-[clamp(2.2rem,12vw,14rem)] font-black text-black leading-[0.8] sm:leading-none tracking-tighter uppercase mb-2">
-              THESSK<span className="text-[#ff4d4d]">.</span>
-            </p>
-
-            <m.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              style={{ transformOrigin: "left" }}
-              className="w-full max-w-4xl h-px bg-black/20 mb-6"
-            />
-
-            <h1 className="max-w-3xl text-2xl md:text-4xl font-black text-black tracking-tight mb-4">
+    <>
+      <section className="border-b border-black/10 bg-[#faf9f7]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <div>
+            <p className="mb-4 text-sm font-bold text-[#8c2929]">Jaipur, Rajasthan · Remote projects welcome</p>
+            <h1 className="max-w-3xl text-[clamp(2.45rem,7vw,5.9rem)] font-black leading-[1.02] tracking-[-0.06em] text-black">
               Freelance digital agency in Jaipur
             </h1>
-            <p className="max-w-xl text-base md:text-lg text-black/75 mb-9">
-              THESSK helps businesses build websites and mobile apps, design better user experiences and attract customers through SEO and digital marketing.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-black/75 md:text-lg">
+              THESSK builds websites and mobile apps, designs interfaces and helps businesses reach customers through SEO and digital marketing.
             </p>
-
-            <div
-              className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 pointer-events-auto mb-16 w-full sm:w-auto"
-            >
-              <Link href="/contact" className="px-9 py-4 bg-black text-white font-mono font-black text-xs tracking-[0.3em] uppercase transition-colors hover:bg-[#aa2727] shadow-xl">
-                Free Consultation
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-md bg-black px-5 py-3 text-sm font-bold text-white hover:bg-[#a42e2e]">
+                Free consultation
               </Link>
-              <Link href="/services" className="px-9 py-4 border-2 border-black text-black font-mono font-black text-xs tracking-[0.3em] uppercase transition-colors hover:bg-black hover:text-white">
-                Our Services
+              <Link href="/services" className="inline-flex min-h-12 items-center rounded-md border border-black/20 bg-white px-5 py-3 text-sm font-bold text-black hover:bg-black/5">
+                Explore services
               </Link>
             </div>
-
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-4 sm:gap-14 md:gap-24 pointer-events-auto"
-            >
-              {stats.map((s, i) => (
-                <div key={i} className="text-center group cursor-default">
-                  <div className="text-4xl sm:text-6xl md:text-8xl font-black text-black tracking-tighter group-hover:text-[#ff4d4d] transition-colors duration-500">
-                    {s.value}
-                  </div>
-                  <div className="text-[10px] md:text-xs font-mono text-black/40 font-black uppercase tracking-[0.4em] mt-3">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </m.div>
-          </section>
-        
-          {/* SERVICES */}
-          <div className="relative z-10">
-            {servicesContent.map((service, i) => (
-              <ArchitecturalPanel key={i} service={service} index={i} />
-            ))}
           </div>
-
-          <WhyChooseUs />
-          <Works />
-          <Process />
-
+          <div className="relative isolate overflow-hidden rounded-2xl bg-[#211c1b] px-6 py-8 text-white md:p-9">
+            <div aria-hidden="true" className="agency-grid absolute inset-0 -z-10" />
+            <h2 className="max-w-xs text-2xl font-black leading-tight tracking-tight md:text-3xl">What are you working on?</h2>
+            <ul className="mt-7 grid gap-2">
+              {[
+                ["Build or redesign a website", "/services/web-development"],
+                ["Launch an Android or iOS app", "/services/app-development"],
+                ["Improve visibility on Google", "/services/seo"],
+              ].map(([label, href]) => (
+                <li key={href}><Link href={href} className="flex min-h-12 items-center justify-between gap-4 rounded-lg border border-white/20 bg-[#272221] px-4 py-3 text-sm font-semibold hover:border-white/60">
+                  {label}<span aria-hidden="true" className="text-[#ffaaaa]">↗</span>
+                </Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-    </SmoothScroll>
+      </section>
+
+      <section id="services" className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
+        <h2 className="text-3xl font-black tracking-tight md:text-5xl">Services</h2>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {servicesContent.map(({ slug, titleFull, desc }) => (
+            <article key={slug} className="min-w-0 rounded-xl border border-black/10 bg-white p-6">
+              <h3 className="text-xl font-black tracking-tight">{titleFull}</h3>
+              <p className="mt-3 leading-relaxed text-black/70">{desc}</p>
+              <Link href={`/services/${slug}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
+                Explore {titleFull.toLowerCase()}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <Works />
+
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
+        <h2 className="text-3xl font-black tracking-tight md:text-5xl">How we work</h2>
+        <ol className="mt-8 grid gap-7 md:grid-cols-3">
+          {workSteps.map(({title, text}) => (
+            <li key={title} className="border-t border-black/15 pt-5">
+              <h3 className="text-xl font-bold tracking-tight">{title}</h3>
+              <p className="mt-3 leading-relaxed text-black/70">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   );
 }

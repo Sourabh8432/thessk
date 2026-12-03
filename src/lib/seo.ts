@@ -19,6 +19,10 @@ export const pages = {
     title: "Web, App, Design & Marketing Services",
     description: "Explore THESSK services in Jaipur, including website development, mobile apps, UI/UX design, technical SEO and digital marketing.",
   },
+  "/guides/website-development-cost-jaipur": {
+    title: "Website Development Cost in Jaipur",
+    description: "Compare website quotes in Jaipur by page count, design, ecommerce requirements and ongoing costs. Includes an example brief for a local business.",
+  },
   "/privacy-policy": {
     title: "Privacy Policy",
     description: "Learn how THESSK handles the information you share when you visit the website or contact us about a project.",

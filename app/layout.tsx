@@ -3,10 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/src/components/Header";
 import Footer from "@/src/components/Footer";
-import ChatWidget from "@/src/components/ChatWidget";
+import ContactPanel from "@/src/components/ContactPanel";
 import StructuredData from "@/src/components/StructuredData";
 import { siteUrl, staticPageMetadata } from "@/src/lib/seo";
-import { LazyMotion, domMax } from "framer-motion";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,7 +33,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
-      <body className="bg-[#f2f2f2] text-black overflow-x-hidden">
+      <body className="bg-[#faf9f7] text-black">
+        <a href="#main-content" className="sr-only z-50 rounded-md bg-white p-3 font-bold focus:not-sr-only focus:fixed focus:left-4 focus:top-3">
+          Skip to main content
+        </a>
         <StructuredData data={{
           "@context": "https://schema.org",
           "@graph": [
@@ -62,14 +64,12 @@ export default function RootLayout({
             },
           ],
         }} />
-        <LazyMotion features={domMax}>
-          <Header />
-          <main>
-            {children}
-          </main>
-          <Footer />
-          <ChatWidget />
-        </LazyMotion>
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <ContactPanel />
       </body>
     </html>
   );
