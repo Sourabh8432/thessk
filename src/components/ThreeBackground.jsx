@@ -3,7 +3,6 @@
 import React, { useRef, useMemo, useEffect, Suspense } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Sparkles, PerspectiveCamera } from '@react-three/drei';
-import { EffectComposer, Noise } from '@react-three/postprocessing';
 import * as THREE from 'three';
 
 import { servicesContent, stats } from '@/src/constants/content';
@@ -321,7 +320,7 @@ const World = () => {
       intensity={3.5} 
       color="#ffffff" 
       castShadow={!isMobile} 
-      shadow-mapSize={[isMobile ? 256 : 2048, isMobile ? 256 : 2048]} 
+      shadow-mapSize={[isMobile ? 256 : 1024, isMobile ? 256 : 1024]}
       shadow-camera-left={-2500} 
       shadow-camera-right={2500} 
       shadow-camera-top={2500} 
@@ -330,7 +329,6 @@ const World = () => {
     />
     <Ground /><AdvancedCity /><FinaleShards />
     {!isMobile && <Sparkles count={isMobile ? 80 : 250} scale={[isMobile ? 1000 : 2000, 400, isMobile ? 1000 : 2000]} position={[0, 120, -1000]} size={isMobile ? 0.6 : 0.8} speed={0.03} opacity={0.15 * (1.0 - (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) > 0.46 ? 1 : 0))} color="#fff" />}<CameraRig />
-    {!isMobile && <EffectComposer disableNormalPass><Noise opacity={isMobile ? 0.003 : 0.005} /></EffectComposer>}
   </>
   );
 };
@@ -385,7 +383,7 @@ export default function ThreeBackground() {
           toneMapping: THREE.ACESFilmicToneMapping, 
           toneMappingExposure: 1.05 
         }} 
-        dpr={windowWidth < 768 ? 1 : [1, 1.5]}
+        dpr={windowWidth < 768 ? 1 : [1, 1.25]}
       >
         <color attach="background" args={['#ffffff']} /><fog attach="fog" args={['#ffffff', 50, 7000]} />
         <PerspectiveCamera makeDefault fov={fov} near={0.5} far={22000} position={[0, 10, 60]} />
