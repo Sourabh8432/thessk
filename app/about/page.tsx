@@ -1,11 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 import { motion } from "framer-motion";
 import { stats } from "@/src/constants/content";
 import { techStack } from "@/src/constants/content";
 
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
 
 const coreValues = [
   { title: "Startup Agility", desc: "Expert freelance team that moves fast and adapts to your changing needs." },
@@ -19,7 +18,7 @@ export default function About() {
     <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury">
       {/* 3D Background */}
       <div className="fixed inset-0 z-0 opacity-40 pointer-events-none">
-        <ThreeBackground />
+        <DecorativeBackground />
       </div>
 
       <div className="relative z-10 pt-36 pb-24 px-8 md:px-24 max-w-[1600px] mx-auto">

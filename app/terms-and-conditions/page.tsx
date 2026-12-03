@@ -1,9 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 import { motion } from "framer-motion";
 
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
 import SmoothScroll from "@/src/components/SmoothScroll";
 
 export default function TermsAndConditions() {
@@ -11,7 +10,7 @@ export default function TermsAndConditions() {
     <SmoothScroll>
     <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury selection:bg-[#ff4d4d] selection:text-white">
       <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
-        <ThreeBackground />
+        <DecorativeBackground />
       </div>
 
       <div className="relative z-10 pt-36 pb-24 px-8 md:px-24 max-w-[1200px] mx-auto">
@@ -44,7 +43,7 @@ export default function TermsAndConditions() {
               <span className="w-8 h-[2px] bg-[#ff4d4d]"></span> 02. Use of Services
             </h2>
             <div className="text-sm font-mono text-black/60 leading-loose space-y-4">
-              <p>Our services are provided on an "as is" and "as available" basis. You agree to use our services only for lawful purposes and in a manner that does not infringe the rights of or restrict the use of this site by any third party.</p>
+              <p>Our services are provided on an &quot;as is&quot; and &quot;as available&quot; basis. You agree to use our services only for lawful purposes and in a manner that does not infringe the rights of or restrict the use of this site by any third party.</p>
               <p>Any unauthorized use of this website may give rise to a claim for damages and/or be a criminal offense.</p>
             </div>
           </section>

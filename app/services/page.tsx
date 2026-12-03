@@ -1,19 +1,17 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 import { m } from "framer-motion";
 import { servicesContent } from "@/src/constants/content";
 import Link from "next/link";
-import SmoothScroll from "@/src/components/SmoothScroll";
 
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
 
 export default function Services() {
   return (
     <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury">
       {/* Subtle 3D background */}
       <div className="fixed inset-0 z-0 opacity-50 pointer-events-none">
-        <ThreeBackground />
+        <DecorativeBackground />
       </div>
 
       <div className="relative z-10 pt-36 pb-24 px-[5vw] max-w-[1600px] mx-auto">
@@ -95,7 +93,7 @@ export default function Services() {
         <div className="text-center py-20 border border-black/10 bg-white">
           <p className="text-[9px] font-mono font-black tracking-[0.7em] uppercase text-black/30 mb-6">Ready to Start?</p>
           <h3 className="text-4xl md:text-7xl font-black uppercase tracking-[-0.08em] mb-10 text-black">
-            Let's Build Something<span className="text-[#ff4d4d]"> Great.</span>
+            Let&apos;s Build Something<span className="text-[#ff4d4d]"> Great.</span>
           </h3>
           <Link href="/contact">
             <m.button

@@ -1,9 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 import { motion } from "framer-motion";
 
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
 
 const contactMethods = [
   {
@@ -34,7 +33,7 @@ export default function Contact() {
     <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury overflow-hidden">
       {/* 3D Background */}
       <div className="fixed inset-0 z-0 opacity-40 pointer-events-none">
-        <ThreeBackground />
+        <DecorativeBackground />
       </div>
 
       <div className="relative z-10 pt-36 pb-24 px-8 md:px-24 max-w-[1600px] mx-auto">
@@ -56,7 +55,7 @@ export default function Contact() {
             transition={{ delay: 0.3 }}
             className="text-sm font-mono text-black/40 mt-6 max-w-md leading-loose"
           >
-            Ready to build something powerful? Let's talk about your project — web development, mobile apps, or digital marketing.
+            Tell us about your website, mobile app, UI/UX or digital marketing project.
           </motion.p>
         </div>
 
@@ -71,7 +70,7 @@ export default function Contact() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-10 border-b border-white/10 pb-16">
               <div>
                 <h2 className="text-4xl sm:text-6xl md:text-[10rem] font-black tracking-[-0.1em] leading-none uppercase">
-                  LET'S<br /><span className="text-[#ff4d4d]">TALK.</span>
+                  LET&apos;S<br /><span className="text-[#ff4d4d]">TALK.</span>
                 </h2>
               </div>
               <div className="text-right">

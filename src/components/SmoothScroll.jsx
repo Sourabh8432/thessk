@@ -5,6 +5,10 @@ import Lenis from 'lenis';
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       lerp: 0.1, 
       orientation: 'vertical',
@@ -12,16 +16,8 @@ export default function SmoothScroll({ children }) {
       smoothWheel: true,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.5, 
-      smoothTouch: true, 
-      syncTouch: true, // Optimized for mobile scroll syncing
+      autoRaf: true,
     });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
 
     return () => {
       lenis.destroy();

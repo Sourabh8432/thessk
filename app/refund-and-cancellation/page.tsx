@@ -1,9 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 import { motion } from "framer-motion";
 
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
 import SmoothScroll from "@/src/components/SmoothScroll";
 
 export default function RefundAndCancellation() {
@@ -11,7 +10,7 @@ export default function RefundAndCancellation() {
     <SmoothScroll>
     <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury selection:bg-[#ff4d4d] selection:text-white">
       <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
-        <ThreeBackground />
+        <DecorativeBackground />
       </div>
 
       <div className="relative z-10 pt-36 pb-24 px-8 md:px-24 max-w-[1200px] mx-auto">

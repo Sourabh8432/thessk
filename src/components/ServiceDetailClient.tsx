@@ -2,10 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import SmoothScroll from "@/src/components/SmoothScroll";
-
-const ThreeBackground = dynamic(() => import("@/src/components/ThreeBackground"), { ssr: false });
+import DecorativeBackground from "@/src/components/DecorativeBackground";
 
 interface Service {
   title: string;
@@ -20,6 +18,7 @@ interface Service {
   color: string;
   tag: string;
   details: string[];
+  questions: { question: string; answer: string }[];
 }
 
 export default function ServiceDetailClient({ service }: { service: Service }) {
@@ -28,36 +27,30 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
       <div className="w-full min-h-screen bg-[#f2f2f2] selection-luxury selection:bg-[#ff4d4d] selection:text-white">
         {/* 3D Background */}
         <div className="fixed inset-0 z-0 opacity-40 pointer-events-none">
-          <ThreeBackground />
+          <DecorativeBackground />
         </div>
 
         <div className="relative z-10 pt-36 pb-24 px-8 md:px-24 max-w-[1600px] mx-auto">
           {/* Breadcrumb */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mb-12"
-          >
-            <Link href="/services" className="text-[10px] font-mono font-black uppercase tracking-[0.5em] text-black/40 hover:text-[#ff4d4d] transition-colors">
-              ← Back to Services
-            </Link>
-          </motion.div>
+          <nav aria-label="Breadcrumb" className="mb-12 flex flex-wrap gap-2 text-xs font-mono text-black/70">
+            <Link href="/" className="hover:underline">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/services" className="hover:underline">Services</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{service.titleFull}</span>
+          </nav>
 
           {/* Hero Header */}
           <div className="mb-24 border-b border-black/10 pb-14">
             <span className="text-[9px] font-mono font-black tracking-[0.7em] uppercase text-black/30 block mb-6">
               {service.tag}
             </span>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-              className="text-[clamp(3rem,12vw,6rem)] md:text-[12rem] font-black tracking-[-0.1em] leading-none uppercase text-black"
+            <h1
+              className="text-[clamp(2.5rem,9vw,9rem)] font-black tracking-[-0.08em] leading-none uppercase text-black"
             >
-              {service.titleFull.split(' ')[0]}<br />
-              <span style={{ color: service.color }}>{service.titleFull.split(' ').slice(1).join(' ')}</span>
-              <span className="text-black">.</span>
-            </motion.h1>
+              {service.titleFull} <span className="block mt-3 text-[0.48em] tracking-tight text-black/70">in Jaipur</span>
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-black/75">{service.desc}</p>
           </div>
 
           {/* Specialized Portal Callout Banner */}
@@ -77,10 +70,10 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
                   SPECIALIZED_PORTAL // SYNCED
                 </span>
                 <h3 className="text-xl md:text-3xl font-black uppercase tracking-tight text-black mb-3">
-                  Looking for custom web packages & targeting?
+                  Estimate your website project
                 </h3>
                 <p className="text-sm font-mono text-black/60 leading-relaxed">
-                  We have launched a dedicated platform for our core web clients. Visit <strong className="text-black font-black">web.thessk.in</strong> to explore custom pricing, advanced case studies, and dedicated client dashboard features.
+                  Use the web project estimator to see how site type, design, integrations and delivery timing affect the scope.
                 </p>
               </div>
               <a
@@ -104,14 +97,9 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
           {/* Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
             <div>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-tight text-black mb-10"
-              >
-                {service.desc}
-              </motion.p>
+              <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-tight text-black mb-6">
+                What we deliver
+              </h2>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: 80 }}
@@ -119,14 +107,24 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
                 className="h-[3px] mb-10"
                 style={{ backgroundColor: service.color }}
               />
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="text-lg text-black/70 font-medium leading-relaxed"
-              >
+              <p className="text-lg text-black/70 font-medium leading-relaxed">
                 {service.fullDesc}
-              </motion.p>
+              </p>
+              {service.slug === "digital-marketing" && (
+                <Link href="/services/seo" className="mt-5 inline-block font-semibold underline">
+                  Explore technical SEO and keyword research
+                </Link>
+              )}
+              {service.slug === "seo" && (
+                <Link href="/services/digital-marketing" className="mt-5 inline-block font-semibold underline">
+                  Explore digital marketing and Google Ads
+                </Link>
+              )}
+              {service.slug === "app-development" && (
+                <a href="https://play.google.com/store/apps/details?id=com.sskgames.brainburst" className="mt-5 inline-block font-semibold underline">
+                  View the BrainBurst listing on Google Play
+                </a>
+              )}
             </div>
 
             <div className="space-y-12">
@@ -163,7 +161,7 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
 
           {/* Process Section */}
           <div className="mb-32">
-            <span className="text-[10px] font-mono font-black tracking-[0.7em] uppercase text-black/30 block mb-16 text-center">Development_Workflow</span>
+            <h2 className="mb-12 text-center text-2xl font-black uppercase tracking-tight">How the project works</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-black/5">
               {service.process.map((p, i) => (
                 <motion.div
@@ -182,6 +180,16 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
             </div>
           </div>
 
+          <section aria-labelledby="service-faqs" className="mb-24 max-w-3xl">
+            <h2 id="service-faqs" className="mb-8 text-3xl font-black uppercase tracking-tight">Common questions</h2>
+            {service.questions.map(({ question, answer }) => (
+              <div key={question} className="border-t border-black/15 py-6">
+                <h3 className="mb-2 text-lg font-bold">{question}</h3>
+                <p className="leading-relaxed text-black/75">{answer}</p>
+              </div>
+            ))}
+          </section>
+
           {/* CTA Section */}
           <div className="bg-black text-white p-16 md:p-24 text-center relative overflow-hidden">
             <div className="absolute inset-0 opacity-10 pointer-events-none select-none overflow-hidden">
@@ -193,7 +201,7 @@ export default function ServiceDetailClient({ service }: { service: Service }) {
             <div className="relative z-10">
               <span className="text-[10px] font-mono font-black tracking-[0.7em] uppercase text-white/30 block mb-8">Ready_To_Innovate?</span>
               <h2 className="text-4xl md:text-8xl font-black uppercase tracking-tighter mb-12">
-                LET'S BUILD YOUR<br />
+                LET&apos;S BUILD YOUR<br />
                 <span style={{ color: service.color }}>NEXT CHAPTER.</span>
               </h2>
               <div className="flex flex-col sm:flex-row gap-6 justify-center items-center relative z-10">

@@ -4,9 +4,10 @@ import { m, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef, memo } from "react";
 import Link from "next/link";
 import ServiceVisualEffect from "./ServiceVisualEffect";
+import type { servicesContent } from "@/src/constants/content";
 
 interface ArchitecturalPanelProps {
-  service: any;
+  service: (typeof servicesContent)[number];
   index: number;
 }
 
@@ -123,14 +124,9 @@ const ArchitecturalPanel = memo(({ service, index }: ArchitecturalPanelProps) =>
                 transition={{ delay: 0.8 }}
                 className="flex flex-wrap gap-6 items-center"
               >
-                <Link href={`/services/${service.slug}`}>
-                  <m.button
-                    whileHover={{ x: 5, color: service.color }}
-                    className="flex items-center gap-3 text-[10px] font-mono font-black uppercase tracking-[0.4em] text-black transition-colors"
-                  >
-                    <span>View Details</span>
-                    <span className="w-8 h-px bg-current" />
-                  </m.button>
+                <Link href={`/services/${service.slug}`} className="flex items-center gap-3 text-[10px] font-mono font-black uppercase tracking-[0.24em] text-black hover:underline">
+                  <span>{service.titleFull} details</span>
+                  <span aria-hidden="true" className="w-8 h-px bg-current" />
                 </Link>
 
                 {service.externalLink && (

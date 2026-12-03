@@ -141,7 +141,8 @@ export default function ChatWidget() {
           whileHover={{ scale: 1.1, rotate: isOpen ? 90 : 0 }}
           whileTap={{ scale: 0.9 }}
           className="relative w-16 h-16 rounded-full bg-[#ff4d4d] text-white flex items-center justify-center shadow-[0_8px_32px_rgba(255,77,77,0.4)] cursor-pointer focus:outline-none border-2 border-white/20"
-          aria-label="Open Chatbot"
+          aria-label={isOpen ? "Close chatbot" : unread ? "Open chatbot, 1 unread message" : "Open chatbot"}
+          aria-expanded={isOpen}
         >
           {isOpen ? (
             <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -157,6 +158,7 @@ export default function ChatWidget() {
           <AnimatePresence>
             {unread && !isOpen && (
               <motion.span
+                aria-hidden="true"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}

@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="max-w-4xl text-center md:text-left">
             <span className="text-[10px] md:text-xs font-mono font-black tracking-[0.7em] uppercase text-black/40 block mb-6">Ready_To_Launch?</span>
             <h2 className="text-[3.5rem] sm:text-[6rem] md:text-[9rem] lg:text-[12rem] font-black tracking-tighter leading-[0.9] uppercase mb-10 md:mb-0">
-              LET'S<br /><span className="italic text-[#ff4d4d]">BUILD IT.</span>
+              LET&apos;S<br /><span className="italic text-[#ff4d4d]">BUILD IT.</span>
             </h2>
           </div>
           <Link href="/contact" className="w-auto">
@@ -86,11 +86,12 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-6 pt-12 border-t border-black/10">
           <span className="text-[9px] sm:text-[10px] md:text-xs font-mono font-black tracking-[0.5em] uppercase text-black/40">© 2026 THESSK</span>
-          <div className="flex gap-8">
-            {["Twitter", "LinkedIn", "Behance"].map(social => (
-              <a key={social} href="#" className="text-[9px] sm:text-[10px] font-mono font-black uppercase text-black/40 hover:text-[#ff4d4d] transition-colors tracking-widest">{social}</a>
-            ))}
-          </div>
+          <nav aria-label="About THESSK" className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-black/70">
+            <Link href="/about" className="hover:underline">About</Link>
+            <Link href="/services" className="hover:underline">Services</Link>
+            <Link href="/services/seo" className="hover:underline">SEO Services</Link>
+            <Link href="/contact" className="hover:underline">Contact</Link>
+          </nav>
           <span className="text-[9px] sm:text-[10px] md:text-xs font-mono font-black tracking-[0.5em] uppercase text-[#ff4d4d]">Design by ssk</span>
         </div>
       </div>
