@@ -1,9 +1,30 @@
+const clientProjects = [
+  {
+    name: "XpertKeeping",
+    type: "Client website · Web development",
+    description: "A website for an offshore bookkeeping firm serving businesses in Australia, the UK and the US. The site introduces its accounting services and gives prospective clients a way to enquire.",
+    domain: "xpertkeeping.com",
+  },
+  {
+    name: "Kabadi at Home",
+    type: "Client Android app · Flutter development",
+    description: "A doorstep recycling app that lets customers request scrap collection and schedule a pickup. Published on Google Play by Palletio Design Studio.",
+    url: "https://play.google.com/store/apps/details?hl=en&id=com.package.kabadiathome",
+  },
+  {
+    name: "B2B Leadwala",
+    type: "Client Android app · Flutter development",
+    description: "A business app for finding and organising sales leads. My Flutter work included integrating location-based business search.",
+    url: "https://play.google.com/store/apps/details?id=com.gamecubeinfo.b2bleadwala",
+  },
+];
+
 export default function Works() {
   return (
     <section id="work" className="th-section th-work" aria-labelledby="home-work">
       <div className="th-wrap">
         <p className="th-index">02 / Published work</p>
-        <h2 id="home-work">See what’s already live.</h2>
+        <h2 id="home-work">Websites and apps I’ve built.</h2>
         <div className="th-work-grid">
           <article className="th-card">
             <div className="th-card-art" aria-hidden="true">
@@ -44,14 +65,34 @@ export default function Works() {
               </svg>
             </div>
             <div className="th-card-content">
-              <p className="th-index">Interactive tool · Illustrative artwork</p>
-              <h3>Webora estimator</h3>
-              <p>A THESSK tool for planning a new website, including page count, design and integrations.</p>
-              <a href="https://web.thessk.in/#contact">Open the website estimator <span aria-hidden="true">↗︎</span></a>
+              <p className="th-index">Client website · Illustrative artwork</p>
+              <h3>LegalMan</h3>
+              <p>A website for a Jaipur consultancy offering business registration, compliance and related advisory services. Visitors can browse services and contact the team.</p>
+              <a href="https://legalman.in/">Visit LegalMan <span aria-hidden="true">↗︎</span></a>
             </div>
           </article>
         </div>
-        <a className="th-tertiary th-play-link" href="https://play.google.com/store/apps/details?id=com.sskgames.brainburst">Also published: BrainBurst on Google Play <span aria-hidden="true">↗︎</span></a>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {clientProjects.map(({ name, type, description, domain, url }) => (
+            <article key={name} className="th-card">
+              <div className="th-card-content">
+                <p className="th-index">{type}</p>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                {url ? (
+                  <a href={url}>View {name} on Google Play <span aria-hidden="true">↗︎</span></a>
+                ) : (
+                  <p className="mt-3 text-sm">{domain}</p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+        <nav aria-label="More published work and tools" className="th-more mt-4">
+          <span>More from THESSK</span>
+          <a href="https://play.google.com/store/apps/details?id=com.sskgames.brainburst">BrainBurst on Google Play <span aria-hidden="true">↗︎</span></a>
+          <a href="https://web.thessk.in/#contact">Webora website estimator <span aria-hidden="true">↗︎</span></a>
+        </nav>
       </div>
     </section>
   );
