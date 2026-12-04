@@ -4,8 +4,8 @@ export const siteUrl = "https://thessk.in";
 
 export const pages = {
   "/": {
-    title: "Digital Agency in Jaipur | Web, Apps & Marketing",
-    description: "THESSK is a freelance digital agency in Jaipur for custom websites, mobile apps, UI/UX design and digital marketing. Tell us about your project.",
+    title: "WordPress Fixes, Technical SEO & Flutter",
+    description: "Get scoped WordPress fixes, technical SEO and Flutter support from THESSK, an independent studio based in Jaipur working remotely.",
   },
   "/about": {
     title: "About Our Jaipur Digital Agency",
@@ -13,11 +13,15 @@ export const pages = {
   },
   "/contact": {
     title: "Contact Our Jaipur Digital Agency",
-    description: "Contact THESSK by email or WhatsApp for a free consultation about your website, mobile app, design or digital marketing project.",
+    description: "Prepare an enquiry about an existing website, a WordPress fix or a Flutter project. Send your brief to THESSK by email or WhatsApp.",
   },
   "/services": {
     title: "Web, App, Design & Marketing Services",
     description: "Explore THESSK services in Jaipur, including website development, mobile apps, UI/UX design, technical SEO and digital marketing.",
+  },
+  "/services/wordpress-maintenance": {
+    title: "WordPress Fixes & Technical SEO for Existing Websites",
+    description: "Get a scoped fix for an existing WordPress site: mobile layout, broken enquiry flows, theme updates and technical SEO cleanup. Remote support from THESSK.",
   },
   "/guides/website-development-cost-jaipur": {
     title: "Website Development Cost in Jaipur",
@@ -43,7 +47,7 @@ export function pageMetadata(path: string, title: string, description: string): 
     url: "/social-preview",
     width: 1200,
     height: 630,
-    alt: "THESSK digital agency in Jaipur",
+    alt: "THESSK WordPress, SEO and Flutter studio",
   };
 
   return {

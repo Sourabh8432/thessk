@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EnquiryDraft from "@/src/components/EnquiryDraft";
 
 const email = "sourabhsharmakhandal37@gmail.com";
 const whatsapp = "https://wa.me/918302648076?text=Hi%20THESSK%2C%20I%27d%20like%20to%20discuss%20a%20project.";
@@ -10,6 +11,12 @@ export default function Contact() {
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-black/70">
         Tell us what you want to build or improve. Share what success looks like and when you need it, and we can discuss the scope.
       </p>
+      <section id="enquiry" className="mt-8 max-w-2xl rounded-xl border border-black/10 bg-white p-6 md:p-8">
+        <h2 className="text-2xl font-black">Prepare a project enquiry</h2>
+        <p className="mt-2 text-black/70">The form prepares a draft on this device. Nothing is sent until you send it yourself.</p>
+        <noscript><style>{".enquiry-interactive { display: none }"}</style></noscript>
+        <EnquiryDraft email={email} />
+      </section>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <section className="min-w-0 rounded-xl border border-black/10 bg-white p-6">
           <h2 className="text-xl font-black">Email</h2>

@@ -11,9 +11,9 @@ export function GET() {
       <div style={{ display: "flex", alignItems: "baseline", fontSize: 126, fontWeight: 700 }}>
         THESSK<span style={{ color: "#ff4d4d" }}>.</span>
       </div>
-      <div style={{ fontSize: 36, marginTop: 20 }}>Digital agency in Jaipur</div>
+      <div style={{ fontSize: 36, marginTop: 20 }}>Websites that work better.</div>
       <div style={{ fontSize: 26, marginTop: 24, color: "#c8c8c8" }}>
-        Websites · Mobile apps · Design · Digital marketing
+        WordPress fixes · Technical SEO · Flutter
       </div>
     </div>,
     { width: 1200, height: 630 },

@@ -1,81 +1,88 @@
 import Link from "next/link";
+import HeroMotion from "@/src/components/HeroMotion";
 import Works from "@/src/components/Works";
 import { servicesContent } from "@/src/constants/content";
+import "./home-motion.css";
+
+const focusServices = [
+  { title: "WordPress fixes", href: "/services/wordpress-maintenance", text: "Get help with mobile layout, page updates, forms or plugin conflicts without rebuilding the whole site." },
+  { title: "Technical SEO", href: "/services/seo", text: "Check indexing, redirects and page metadata. Get a short, ordered list of what to fix." },
+  { title: "Flutter app support", href: "/services/app-development", text: "Start with an Android bug, a usability check or a small Flutter feature." },
+];
 
 const workSteps = [
-  { title: "Scope the project", text: "Tell us who you serve, what you need and when you want to launch. We agree on the deliverables before starting." },
-  { title: "Design and build", text: "Review the direction early, then test the site or app on the devices your customers use." },
-  { title: "Launch and measure", text: "Check the key journeys, publish the project and agree on the metrics that matter after launch." },
+  { title: "Scope the project", text: "Send the URL or app link and tell me what is not working. We agree on the scope before work starts." },
+  { title: "Fix and test", text: "Review the fix and test it on the screens and browsers your customers use." },
+  { title: "Hand over", text: "Get a short record of what changed, what was tested and what can wait." },
 ];
 
 export default function Home() {
   return (
-    <>
-      <section className="border-b border-black/10 bg-[#faf9f7]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          <div>
-            <p className="mb-4 text-sm font-bold text-[#8c2929]">Jaipur, Rajasthan · Remote projects welcome</p>
-            <h1 className="max-w-3xl text-[clamp(2.45rem,7vw,5.9rem)] font-black leading-[1.02] tracking-[-0.06em] text-black">
-              Freelance digital agency in Jaipur
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-black/75 md:text-lg">
-              THESSK builds websites and mobile apps, designs interfaces and helps businesses reach customers through SEO and digital marketing.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="inline-flex min-h-12 items-center rounded-md bg-black px-5 py-3 text-sm font-bold text-white hover:bg-[#a42e2e]">
-                Free consultation
-              </Link>
-              <Link href="/services" className="inline-flex min-h-12 items-center rounded-md border border-black/20 bg-white px-5 py-3 text-sm font-bold text-black hover:bg-black/5">
-                Explore services
-              </Link>
+    <div className="th-home">
+      <section className="th-hero" aria-labelledby="home-title">
+        <div className="th-wrap th-hero-grid">
+          <div className="th-hero-copy">
+            <p className="th-index th-hero-kicker">Independent digital studio · Jaipur / Remote</p>
+            <h1 id="home-title">Make your site <em>work better.</em></h1>
+            <p className="th-hero-description"><strong>WordPress fixes and technical SEO.</strong> Send a URL and tell me what isn’t working. I’ll scope the fix with you and show you what I tested.</p>
+            <div className="th-actions">
+              <Link className="th-button th-primary" href="/contact">Send your website URL <span aria-hidden="true">↗︎</span></Link>
+              <Link className="th-button th-outline" href="#work">See published work</Link>
             </div>
+            <Link className="th-tertiary" href="/services/wordpress-maintenance">Fix an existing WordPress site <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="relative isolate overflow-hidden rounded-2xl bg-[#211c1b] px-6 py-8 text-white md:p-9">
-            <div aria-hidden="true" className="agency-grid absolute inset-0 -z-10" />
-            <h2 className="max-w-xs text-2xl font-black leading-tight tracking-tight md:text-3xl">What are you working on?</h2>
-            <ul className="mt-7 grid gap-2">
-              {[
-                ["Build or redesign a website", "/services/web-development"],
-                ["Launch an Android or iOS app", "/services/app-development"],
-                ["Improve visibility on Google", "/services/seo"],
-              ].map(([label, href]) => (
-                <li key={href}><Link href={href} className="flex min-h-12 items-center justify-between gap-4 rounded-lg border border-white/20 bg-[#272221] px-4 py-3 text-sm font-semibold hover:border-white/60">
-                  {label}<span aria-hidden="true" className="text-[#ffaaaa]">↗</span>
-                </Link></li>
-              ))}
-            </ul>
-          </div>
+          <HeroMotion />
         </div>
       </section>
 
-      <section id="services" className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-        <h2 className="text-3xl font-black tracking-tight md:text-5xl">Services</h2>
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {servicesContent.map(({ slug, titleFull, desc }) => (
-            <article key={slug} className="min-w-0 rounded-xl border border-black/10 bg-white p-6">
-              <h3 className="text-xl font-black tracking-tight">{titleFull}</h3>
-              <p className="mt-3 leading-relaxed text-black/70">{desc}</p>
-              <Link href={`/services/${slug}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
-                Explore {titleFull.toLowerCase()}
-              </Link>
-            </article>
-          ))}
+      <div className="th-strip">
+        <div className="th-wrap"><p><strong>Work directly with Sourabh Sharma.</strong> Independent developer based in Jaipur.</p><p>Defined scope / Tested handover</p></div>
+      </div>
+
+      <section id="services" className="th-section" aria-labelledby="home-services">
+        <div className="th-wrap">
+          <p className="th-index">01 / Services</p>
+          <h2 id="home-services">Start with the fix you need.</h2>
+          <p className="th-lede">Existing sites and apps are welcome. Start with one problem before committing to a larger project.</p>
+          <ul className="th-service-list">
+            {focusServices.map(({ title, href, text }, i) => (
+              <li key={href}>
+                <Link className="th-service-row" href={href}>
+                  <span className="th-index" aria-hidden="true">0{i + 1}</span>
+                  <span className="th-service-name">{title}</span>
+                  <span className="th-service-copy">{text}</span>
+                  <span className="th-row-arrow" aria-hidden="true">↗︎</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <nav aria-label="More THESSK services" className="th-more">
+            <span>Also available</span>
+            {servicesContent.filter(({ slug }) => !["wordpress-maintenance", "seo", "app-development"].includes(slug)).map(({ slug, titleFull }) => (
+              <Link key={slug} href={`/services/${slug}`}>{titleFull} <span aria-hidden="true">↗︎</span></Link>
+            ))}
+          </nav>
         </div>
       </section>
 
       <Works />
 
-      <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-        <h2 className="text-3xl font-black tracking-tight md:text-5xl">How we work</h2>
-        <ol className="mt-8 grid gap-7 md:grid-cols-3">
-          {workSteps.map(({title, text}) => (
-            <li key={title} className="border-t border-black/15 pt-5">
-              <h3 className="text-xl font-bold tracking-tight">{title}</h3>
-              <p className="mt-3 leading-relaxed text-black/70">{text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="th-section th-process" aria-labelledby="home-process">
+        <div className="th-wrap">
+          <p className="th-index">03 / Process</p>
+          <h2 id="home-process">How the work gets done.</h2>
+          <ol className="th-steps">
+            {workSteps.map(({ title, text }, i) => (
+              <li key={title}>
+                <span className="th-index" aria-hidden="true">0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="th-button th-primary" href="/contact">Send a brief <span aria-hidden="true">↗︎</span></Link>
+        </div>
       </section>
-    </>
+    </div>
   );
 }

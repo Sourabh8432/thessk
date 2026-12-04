@@ -4,7 +4,7 @@ export default function PrivacyPolicy() {
       <div className="mx-auto max-w-4xl px-5 py-12 md:px-8 md:py-20">
         <div className="mb-10 border-b border-black/10 pb-8">
           <h1 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">Privacy Policy</h1>
-          <p className="mt-4 text-sm text-black/70">Last Updated: May 2026</p>
+          <p className="mt-4 text-sm text-black/70">Last Updated: December 2026</p>
         </div>
 
         <div className="space-y-8">
@@ -23,6 +23,7 @@ export default function PrivacyPolicy() {
               02. Data Collection
             </h2>
             <div className="text-base leading-relaxed text-black/75 space-y-4">
+              <p>The homepage globe uses the approximate country that our hosting provider, Vercel, infers from your network connection. The globe only receives the country code and name. This feature does not access device location, save your IP address, set location cookies, or use your location for advertising. A VPN or proxy may change the country shown.</p>
               <p>We collect information that you provide directly to us, including:</p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Contact Information: Name, email address, phone number, and physical address.</li>

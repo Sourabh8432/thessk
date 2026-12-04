@@ -46,7 +46,7 @@ export default function RootLayout({
               name: "THESSK",
               url: `${siteUrl}/`,
               logo: `${siteUrl}/icon.png`,
-              description: "Freelance digital agency in Jaipur offering websites, mobile apps, UI/UX design and digital marketing.",
+              description: "Independent studio based in Jaipur providing remote WordPress repairs, technical SEO, websites and Flutter development.",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Jaipur",

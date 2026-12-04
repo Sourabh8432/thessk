@@ -27,3 +27,9 @@ html {
     linear-gradient(to bottom, #ffffff20 1px, transparent 1px);
   background-size: auto, 30px 30px, 30px 30px;
 }
+
+/* On phones the homepage already has direct enquiry actions in its hero and
+   footer. Avoid covering the globe's country label with the floating shortcut. */
+@media (max-width: 639px) {
+  body:has(.th-home) .th-project-help { display: none; }
+}

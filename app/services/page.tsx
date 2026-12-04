@@ -9,6 +9,14 @@ export default function Services() {
         Choose a service to see what we deliver, how the work is scoped and what to prepare before your consultation.
       </p>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <article className="rounded-xl border border-[#8c2929]/30 bg-white p-6 md:p-8">
+          <p className="text-sm font-bold text-[#8c2929]">For existing sites</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight">WordPress Fixes &amp; Technical SEO</h2>
+          <p className="mt-3 leading-relaxed text-black/70">One scoped fix for an existing site, from mobile layouts and enquiry forms to broken links and metadata.</p>
+          <Link href="/services/wordpress-maintenance" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">
+            Explore WordPress fixes
+          </Link>
+        </article>
         {servicesContent.map(({ slug, titleFull, desc, details }) => (
           <article key={slug} className="min-w-0 rounded-xl border border-black/10 bg-white p-6 md:p-8">
             <h2 className="text-2xl font-black tracking-tight">{titleFull}</h2>

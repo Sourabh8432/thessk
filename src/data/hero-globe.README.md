@@ -1,0 +1,2 @@
+# THESSK Atlas data
+Land points come from Natural Earth public-domain 1:110m land, via World Atlas 2.0.2. Country marker points are rounded centroids of each country's largest polygon from Natural Earth's public-domain 1:10m country data, via the same World Atlas release. Coordinates are intentionally for countries, not visitors. ISO alpha-2 codes were converted from available numeric codes using ICU's locale aliases. Kosovo (XK) uses an approximate manual center. The fallback SVG uses the same neutral globe view and points. No map service is called at runtime.
