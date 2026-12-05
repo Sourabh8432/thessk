@@ -66,10 +66,8 @@
   box-shadow: 0 0 3rem #d9512c30, 0 2rem 5rem #0009, inset .12rem .16rem .68rem #ffc29558, inset -.8rem -.45rem 2.1rem #000c;
   border: 1px solid #a96044;
 }
-.th-globe-sphere::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; background: center / 104% 104% no-repeat url("/thessk-atlas-fallback.svg");
-}
-.th-globe-sphere:has(.th-globe-canvas[data-ready])::before { display: none; }
+.th-globe-fallback { position: absolute; inset: -2%; width: 104%; height: 104%; max-width: none; z-index: 1; }
+.th-globe-sphere:has(.th-globe-canvas[data-ready]) .th-globe-fallback { visibility: hidden; }
 .th-globe-sphere::after {
   position: absolute; inset: 0; border-radius: 50%; content: ""; z-index: 2; pointer-events: none;
   background: radial-gradient(ellipse at 31% 24%, #ff855b26 0, transparent 40%), radial-gradient(ellipse at 41% 39%, transparent 55%, #0007 90%);
@@ -161,7 +159,7 @@
   .th-globe-status strong { font-size: .87rem; }
   .th-globe-label { font-size: .5rem; }
   .th-globe-replay { display: none; }
-  .th-orbit-light { animation-duration: 3.4s; }
+  .th-orbit-light { animation: none; stroke-dashoffset: -72; opacity: .68; }
   .th-strip > .th-wrap { gap: .25rem; }
   .th-strip p { font-size: .76rem; }
   .th-service-list { margin-top: 1.65rem; }
