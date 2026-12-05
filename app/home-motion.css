@@ -159,7 +159,7 @@
   .th-globe-status strong { font-size: .87rem; }
   .th-globe-label { font-size: .5rem; }
   .th-globe-replay { display: none; }
-  .th-orbit-light { animation: none; stroke-dashoffset: -72; opacity: .68; }
+  .th-orbit-light { animation: none; filter: none; stroke-dashoffset: -72; opacity: .68; }
   .th-strip > .th-wrap { gap: .25rem; }
   .th-strip p { font-size: .76rem; }
   .th-service-list { margin-top: 1.65rem; }

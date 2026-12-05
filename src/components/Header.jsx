@@ -23,7 +23,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-black/10 bg-[#faf9f7]/95 text-black backdrop-blur">
       <div className="relative mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" onClick={closeMenu} className="inline-flex min-h-11 shrink-0 items-center text-2xl font-black tracking-tight">
+        <Link href="/" prefetch={false} onClick={closeMenu} className="inline-flex min-h-11 shrink-0 items-center text-2xl font-black tracking-tight">
           THESSK<span aria-hidden="true" className="text-[#bb3434]">.</span>
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex lg:gap-5">

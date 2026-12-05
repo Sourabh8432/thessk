@@ -20,11 +20,13 @@ export default function HeroMotion() {
     const surface = canvas.current;
     const section = figure.current;
     if (!surface || !section) return;
-    const ctx = surface.getContext("2d");
+    let ctx: CanvasRenderingContext2D | null = null;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const wide = window.matchMedia("(min-width: 701px)");
     const abort = new AbortController();
     const canObserve = typeof IntersectionObserver === "function";
+    let startFrame = 0;
+    let idleStart = 0;
     let atlas: typeof import("@/src/lib/atlas") | undefined;
     let started = false;
     let neutralTimer = 0;
@@ -86,13 +88,14 @@ export default function HeroMotion() {
       },
     };
     async function startAtlas() {
-      if (started || !surface) return;
+      if (started || !inView || !surface) return;
       started = true;
       try {
         const renderer = await import("@/src/lib/atlas");
         if (abort.signal.aborted) return;
         surface.width = renderer.SIZE;
         surface.height = renderer.SIZE;
+        ctx = surface.getContext("2d");
         atlas = renderer;
         if (canAnimate()) neutralTimer = window.setTimeout(() => begin(FOCUS, true), 850);
 
@@ -110,15 +113,28 @@ export default function HeroMotion() {
       }
     }
 
+    function scheduleAtlas() {
+      if (started || !inView || startFrame || idleStart || document.readyState !== "complete") return;
+      // Let the server-rendered artwork paint before starting optional canvas work.
+      startFrame = window.requestAnimationFrame(() => {
+        startFrame = 0;
+        idleStart = window.setTimeout(() => {
+          idleStart = 0;
+          void startAtlas();
+        }, 0);
+      });
+    }
+
     const observer = canObserve ? new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (inView) {
-        void startAtlas();
+        scheduleAtlas();
         requestPaint();
       } else if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
     }) : null;
-    observer?.observe(section);
-    if (!observer) void startAtlas();
+    observer?.observe(surface);
+    window.addEventListener("load", scheduleAtlas);
+    scheduleAtlas();
     motion.addEventListener("change", reactToPreference);
     wide.addEventListener("change", reactToPreference);
     document.addEventListener("visibilitychange", requestPaint);
@@ -126,8 +142,11 @@ export default function HeroMotion() {
     return () => {
       abort.abort();
       window.clearTimeout(neutralTimer);
+      window.clearTimeout(idleStart);
       observer?.disconnect();
+      if (startFrame) window.cancelAnimationFrame(startFrame);
       if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("load", scheduleAtlas);
       motion.removeEventListener("change", reactToPreference);
       wide.removeEventListener("change", reactToPreference);
       document.removeEventListener("visibilitychange", requestPaint);
@@ -143,6 +162,8 @@ export default function HeroMotion() {
 
   return (
     <figure ref={figure} className="th-figure th-globe" onPointerMove={track} onPointerLeave={() => controls.current?.setPointer(0, 0)} onPointerCancel={() => controls.current?.setPointer(0, 0)}>
+      <link rel="preload" as="image" href="/thessk-atlas-mobile.avif" media="(max-width: 700px)" type="image/avif" fetchPriority="high" />
+      <link rel="preload" as="image" href="/thessk-atlas-fallback.svg" media="(width > 700px)" fetchPriority="high" />
       <div className="th-globe-field" aria-hidden="true">
         <div className="th-globe-crosshair" />
         <span className="th-globe-figure-id">THESSK ATLAS / 01</span>
@@ -156,8 +177,10 @@ export default function HeroMotion() {
           <circle cx="300" cy="300" r="255" strokeDasharray="2 9" />
         </svg>
         <div className="th-globe-sphere">
-          {/* eslint-disable-next-line @next/next/no-img-element -- This local SVG is already scalable. */}
-          <img className="th-globe-fallback" src="/thessk-atlas-fallback.svg" width={640} height={640} alt="" fetchPriority="high" />
+          <picture>
+            <source media="(max-width: 700px)" type="image/avif" srcSet="/thessk-atlas-mobile.avif" />
+            <img className="th-globe-fallback" src="/thessk-atlas-fallback.svg" width={640} height={640} alt="" fetchPriority="high" />
+          </picture>
           <canvas className="th-globe-canvas" ref={canvas} />
         </div>
         <svg className="th-globe-orbits th-globe-orbits-front" viewBox="0 0 600 600" fill="none" focusable="false">

@@ -29,7 +29,7 @@ export default function Home() {
               <Link className="th-button th-primary" href="/contact">Send your website URL <span aria-hidden="true">↗︎</span></Link>
               <Link className="th-button th-outline" href="#work">See published work</Link>
             </div>
-            <Link className="th-tertiary" href="/services/wordpress-maintenance">Fix an existing WordPress site <span aria-hidden="true">→</span></Link>
+            <Link className="th-tertiary" href="/services/wordpress-maintenance" prefetch={false}>Fix an existing WordPress site <span aria-hidden="true">→</span></Link>
           </div>
           <HeroMotion />
         </div>
