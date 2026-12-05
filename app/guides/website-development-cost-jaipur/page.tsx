@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { staticPageMetadata } from "@/src/lib/seo";
+import StructuredData from "@/src/components/StructuredData";
+import { pageMetadata, pages, siteUrl, socialPreviewKey } from "@/src/lib/seo";
 
-export const metadata = staticPageMetadata("/guides/website-development-cost-jaipur");
+const path = "/guides/website-development-cost-jaipur";
+const heading = "What affects website development cost in Jaipur?";
+const page = pages[path];
+
+export const metadata = pageMetadata(path, page.title, page.description, "article");
 
 const projectTypes = [
   { name: "Landing page", description: "Scope one offer, one page and one conversion action. Ask whether copy, a contact form and analytics are included." },
@@ -12,11 +17,36 @@ const projectTypes = [
 export default function WebsiteCostGuide() {
   return (
     <article className="mx-auto max-w-4xl px-5 py-12 md:px-8 md:py-20">
+      <StructuredData data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+              { "@type": "ListItem", position: 2, name: "Guides", item: siteUrl + "/guides" },
+              { "@type": "ListItem", position: 3, name: "Website cost guide", item: siteUrl + path },
+            ],
+          },
+          {
+            "@type": "BlogPosting",
+            headline: heading,
+            description: page.description,
+            url: siteUrl + path,
+            mainEntityOfPage: siteUrl + path,
+            image: `${siteUrl}/social-preview/${socialPreviewKey(path)}`,
+            author: { "@id": `${siteUrl}/#organization` },
+            publisher: { "@id": `${siteUrl}/#organization` },
+            inLanguage: "en-IN",
+          },
+        ],
+      }} />
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap gap-2 text-sm text-black/70">
         <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span>
+        <Link href="/guides" className="hover:underline">Guides</Link><span aria-hidden="true">/</span>
         <span aria-current="page">Website cost guide</span>
       </nav>
-      <h1 className="text-[clamp(2.35rem,7vw,4.2rem)] font-black leading-[1.08] tracking-[-0.055em]">What affects website development cost in Jaipur?</h1>
+      <h1 className="text-[clamp(2.35rem,7vw,4.2rem)] font-black leading-[1.08] tracking-[-0.055em]">{heading}</h1>
       <p className="mt-5 text-lg leading-relaxed text-black/75">
         Website cost depends on the pages, degree of custom design, integrations and work needed to launch. Hosting, domains and maintenance can recur after launch. Ask for those costs separately so the quotes you compare cover the same work.
       </p>

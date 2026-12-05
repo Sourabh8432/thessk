@@ -1,7 +1,8 @@
 import Link from "next/link";
 import EnquiryDraft from "@/src/components/EnquiryDraft";
+import { studio } from "@/src/constants/studio";
 
-const email = "sourabhsharmakhandal37@gmail.com";
+const email = studio.email;
 const whatsapp = "https://wa.me/918302648076?text=Hi%20THESSK%2C%20I%27d%20like%20to%20discuss%20a%20project.";
 
 export default function Contact() {
@@ -34,6 +35,7 @@ export default function Contact() {
           <h2 className="text-xl font-black">Location</h2>
           <p className="mt-2 text-black/70">Based in Jaipur, Rajasthan. We also work remotely.</p>
           <Link href="/services" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Browse services</Link>
+          <Link href="/working-with-thessk" className="block min-h-11 font-bold underline underline-offset-4">Working with THESSK from abroad</Link>
         </section>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { servicesContent } from "@/src/constants/content";
+import { addedPages } from "@/src/constants/studio";
 
 export const siteUrl = "https://thessk.in";
 
@@ -19,13 +21,13 @@ export const pages = {
     title: "Web, App, Design & Marketing Services",
     description: "Explore THESSK services in Jaipur, including website development, mobile apps, UI/UX design, technical SEO and digital marketing.",
   },
-  "/services/wordpress-maintenance": {
-    title: "WordPress Fixes & Technical SEO for Existing Websites",
-    description: "Get a scoped fix for an existing WordPress site: mobile layout, broken enquiry flows, theme updates and technical SEO cleanup. Remote support from THESSK.",
-  },
   "/guides/website-development-cost-jaipur": {
     title: "Website Development Cost in Jaipur",
     description: "Compare website quotes in Jaipur by page count, design, ecommerce requirements and ongoing costs. Includes an example brief for a local business.",
+  },
+  "/services/wordpress-maintenance": {
+    title: "WordPress Fixes & Technical SEO for Existing Websites",
+    description: "Get a scoped fix for an existing WordPress site: mobile layout, broken enquiry flows, theme updates and technical SEO cleanup. Remote support from THESSK.",
   },
   "/privacy-policy": {
     title: "Privacy Policy",
@@ -39,15 +41,29 @@ export const pages = {
     title: "Refund and Cancellation Policy",
     description: "Read the THESSK policy on cancellations, refunds and digital service projects.",
   },
+  ...addedPages,
 } as const;
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function serviceTitle(service: (typeof servicesContent)[number]) {
+  return `${service.titleFull} in Jaipur`;
+}
+
+export const indexedPaths = [
+  ...Object.keys(pages),
+  ...servicesContent.map(({ slug }) => `/services/${slug}`),
+];
+
+export function socialPreviewKey(path: string) {
+  return path.slice(1).replaceAll("/", "--");
+}
+
+export function pageMetadata(path: string, title: string, description: string, type: "website" | "article" = "website"): Metadata {
   const brandedTitle = `${title} | THESSK`;
   const image = {
-    url: "/social-preview",
+    url: path === "/" ? "/social-preview" : `/social-preview/${socialPreviewKey(path)}`,
     width: 1200,
     height: 630,
-    alt: "THESSK WordPress, SEO and Flutter studio",
+    alt: brandedTitle,
   };
 
   return {
@@ -55,7 +71,7 @@ export function pageMetadata(path: string, title: string, description: string): 
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      type,
       siteName: "THESSK",
       locale: "en_IN",
       title: brandedTitle,

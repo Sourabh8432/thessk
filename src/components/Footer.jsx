@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { servicesContent } from "@/src/constants/content";
+import { studio } from "@/src/constants/studio";
 
 export default function Footer() {
   return (
@@ -21,10 +22,13 @@ export default function Footer() {
           </nav>
           <nav aria-label="Business and contact" className="flex min-w-0 flex-col items-start gap-2 text-sm">
             <p className="mb-1 font-bold">Get in touch</p>
-            <a href="mailto:sourabhsharmakhandal37@gmail.com" className="break-all py-1 text-black/70 hover:underline">Email THESSK</a>
+            <a href={`mailto:${studio.email}`} className="break-all py-1 text-black/70 hover:underline">Email THESSK</a>
             <a href="https://wa.me/918302648076" className="py-1 text-black/70 hover:underline">Chat on WhatsApp</a>
             <Link href="/about" className="py-1 text-black/70 hover:underline">About THESSK</Link>
-            <Link href="/#work" className="py-1 text-black/70 hover:underline">Published work</Link>
+            <Link href="/work" className="py-1 text-black/70 hover:underline">Published work</Link>
+            <Link href="/guides" className="py-1 text-black/70 hover:underline">Guides</Link>
+            <Link href="/pricing" className="py-1 text-black/70 hover:underline">Project pricing</Link>
+            <Link href="/working-with-thessk" className="py-1 text-black/70 hover:underline">Working with THESSK remotely</Link>
           </nav>
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-4 border-t border-black/10 pt-6 text-xs text-black/70">

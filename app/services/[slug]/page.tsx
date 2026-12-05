@@ -3,7 +3,7 @@ import { servicesContent } from "@/src/constants/content";
 import { notFound } from "next/navigation";
 import ServiceDetail from "@/src/components/ServiceDetail";
 import StructuredData from "@/src/components/StructuredData";
-import { pageMetadata, siteUrl } from "@/src/lib/seo";
+import { pageMetadata, serviceTitle, siteUrl } from "@/src/lib/seo";
 
 type ServiceParams = { params: Promise<{ slug: string }> };
 
@@ -16,7 +16,7 @@ async function getService(params: ServiceParams["params"]) {
 
 export async function generateMetadata({ params }: ServiceParams): Promise<Metadata> {
   const service = await getService(params);
-  return pageMetadata(`/services/${service.slug}`, `${service.titleFull} in Jaipur`, service.desc);
+  return pageMetadata(`/services/${service.slug}`, serviceTitle(service), service.desc);
 }
 
 export async function generateStaticParams() {
@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: ServiceParams) {
           {
             "@type": "Service",
             "@id": `${url}#service`,
-            name: `${service.titleFull} in Jaipur`,
+            name: serviceTitle(service),
             serviceType: service.titleFull,
             url,
             description: service.desc,

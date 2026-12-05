@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en-IN" className={`${inter.variable} antialiased`}>
       <body className="bg-[#faf9f7] text-black">
         <a href="#main-content" className="sr-only z-50 rounded-md bg-white p-3 font-bold focus:not-sr-only focus:fixed focus:left-4 focus:top-3">
           Skip to main content
@@ -59,7 +59,7 @@ export default function RootLayout({
               "@id": `${siteUrl}/#website`,
               name: "THESSK",
               url: `${siteUrl}/`,
-              inLanguage: "en",
+              inLanguage: "en-IN",
               publisher: { "@id": `${siteUrl}/#organization` },
             },
           ],

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { servicesContent } from "@/src/constants/content";
+import { serviceResources } from "@/src/constants/service-resources";
 
 type Service = (typeof servicesContent)[number];
 
 export default function ServiceDetail({service}: {service: Service}) {
+  const resource = serviceResources[service.slug];
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-16">
       <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-black/70">
@@ -51,6 +53,17 @@ export default function ServiceDetail({service}: {service: Service}) {
       )}
       {service.slug === "web-development" && (
         <Link href="/guides/website-development-cost-jaipur" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Read the Jaipur website cost guide</Link>
+      )}
+      {resource && (
+        <section className="mt-10 max-w-3xl space-y-3">
+          <h2 className="text-2xl font-black tracking-tight">{resource.title}</h2>
+          {resource.paragraphs.map((paragraph) => <p key={paragraph} className="leading-relaxed text-black/75">{paragraph}</p>)}
+          <ul className="flex flex-wrap gap-x-5">
+            {resource.links.map(({ href, label }) => (
+              <li key={href}><Link href={href} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{label}</Link></li>
+            ))}
+          </ul>
+        </section>
       )}
       <section className="mt-12 border-t border-black/10 pt-8">
         <h2 className="text-3xl font-black tracking-tight">How the project works</h2>

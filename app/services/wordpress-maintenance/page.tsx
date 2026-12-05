@@ -1,9 +1,11 @@
 import Link from "next/link";
 import StructuredData from "@/src/components/StructuredData";
+import { serviceResources } from "@/src/constants/service-resources";
 import { siteUrl, staticPageMetadata } from "@/src/lib/seo";
 
 const path = "/services/wordpress-maintenance";
 const url = siteUrl + path;
+const resources = serviceResources["wordpress-maintenance"];
 export const metadata = staticPageMetadata(path);
 
 const scope = [
@@ -34,6 +36,15 @@ export default function WordPressMaintenance() {
         <h2 className="text-3xl font-black tracking-tight">What you get back</h2>
         <p className="mt-3 leading-relaxed text-black/75">A short list of changes, the URLs tested, and any remaining issues I found outside the agreed scope. For SEO, I explain how to verify the change rather than promise rankings.</p>
         <Link href="/services/seo" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">See what a wider SEO audit covers</Link>
+      </section>
+      <section className="mt-14 max-w-3xl space-y-3">
+        <h2 className="text-3xl font-black tracking-tight">{resources.title}</h2>
+        {resources.paragraphs.map((paragraph) => <p key={paragraph} className="leading-relaxed text-black/75">{paragraph}</p>)}
+        <ul className="flex flex-wrap gap-x-5">
+          {resources.links.map(({ href, label }) => (
+            <li key={href}><Link href={href} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{label}</Link></li>
+          ))}
+        </ul>
       </section>
     </div>
   );

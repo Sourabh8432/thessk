@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const clientProjects = [
   {
     name: "XpertKeeping",
@@ -90,6 +92,7 @@ export default function Works() {
         </div>
         <nav aria-label="More published work and tools" className="th-more mt-4">
           <span>More from THESSK</span>
+          <Link href="/work">Project portfolio</Link>
           <a href="https://play.google.com/store/apps/details?id=com.sskgames.brainburst">BrainBurst on Google Play <span aria-hidden="true">↗︎</span></a>
           <a href="https://web.thessk.in/#contact">Webora website estimator <span aria-hidden="true">↗︎</span></a>
         </nav>
